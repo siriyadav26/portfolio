@@ -1,6 +1,9 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { SectionWrapper } from "@/components/section-wrapper";
+import { TiltCard } from "@/components/tilt-card";
 import { ExternalLink } from "lucide-react";
 
 const projects = [
@@ -36,7 +39,35 @@ const projects = [
   },
 ];
 
+// Staggered animation variants
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 20,
+    },
+  },
+};
+
 export function Projects() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(gridRef, { once: true, margin: "-80px" });
+
   return (
     <SectionWrapper id="projects" className="py-20 bg-[#0f0f23]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,63 +82,81 @@ export function Projects() {
           <div className="w-16 h-1 bg-[#F64A71] mx-auto" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <motion.div
+          ref={gridRef}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
           {projects.map((project) => (
-            <div
-              key={project.title}
-              className={`group bg-[#1a1a2e] border-2 ${project.borderColor} shadow-pixel hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-pixel-sm transition-none overflow-hidden`}
-            >
-              {/* Top accent bar — solid color */}
-              <div className={`h-1 ${project.accentColor}`} />
+            <motion.div key={project.title} variants={cardVariants}>
+              <TiltCard maxTilt={8} scale={1.02} glareEnabled={true}>
+                <div
+                  className={`group bg-[#1a1a2e] border-2 ${project.borderColor} shadow-pixel overflow-hidden h-full`}
+                >
+                  {/* Top accent bar — solid color */}
+                  <div className={`h-1 ${project.accentColor}`} />
 
-              <div className="p-6">
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div>
-                    <h3
-                      className="text-[#e0e0e0] font-bold text-lg"
-                      style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "11px" }}
-                    >
-                      {project.title}
-                    </h3>
-                    <p className="text-[#E97451] font-bold text-sm mt-1">
-                      {project.subtitle}
+                  <div className="p-6">
+                    <div className="flex items-start justify-between gap-4 mb-4">
+                      <div>
+                        <h3
+                          className="text-[#e0e0e0] font-bold text-lg"
+                          style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "11px" }}
+                        >
+                          {project.title}
+                        </h3>
+                        <p className="text-[#E97451] font-bold text-sm mt-1">
+                          {project.subtitle}
+                        </p>
+                      </div>
+                      {project.liveUrl && (
+                        <motion.a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${project.title}`}
+                          className="retro-btn flex items-center gap-1 px-3 py-2 bg-[#F64A71] border-2 border-[#CB2821] text-white text-[8px] font-bold shadow-pixel-sm hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] transition-none shrink-0"
+                          style={{ fontFamily: "var(--font-press-start-2p)" }}
+                          whileHover={{
+                            scale: 1.1,
+                            boxShadow: "0 0 8px #F64A71, 0 0 16px rgba(246, 74, 113, 0.4)",
+                          }}
+                          whileTap={{ scale: 0.9 }}
+                        >
+                          <ExternalLink className="size-3" />
+                          LIVE
+                        </motion.a>
+                      )}
+                    </div>
+
+                    <p className="text-[#a0a0b0] text-sm leading-relaxed mb-4">
+                      {project.description}
                     </p>
+
+                    {/* Tech stack — pixel tags with stagger */}
+                    <div className="flex flex-wrap gap-2">
+                      {project.tech.map((t) => (
+                        <motion.span
+                          key={t}
+                          className="px-2 py-1 text-[8px] font-bold bg-[#0f0f23] border border-[#2a2a4a] text-[#a0a0b0] transition-none"
+                          style={{ fontFamily: "var(--font-press-start-2p)" }}
+                          whileHover={{
+                            borderColor: "#F64A71",
+                            color: "#F64A71",
+                          }}
+                        >
+                          {t}
+                        </motion.span>
+                      ))}
+                    </div>
                   </div>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${project.title}`}
-                      className="retro-btn flex items-center gap-1 px-3 py-2 bg-[#F64A71] border-2 border-[#CB2821] text-white text-[8px] font-bold shadow-pixel-sm hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] transition-none shrink-0"
-                      style={{ fontFamily: "var(--font-press-start-2p)" }}
-                    >
-                      <ExternalLink className="size-3" />
-                      LIVE
-                    </a>
-                  )}
                 </div>
-
-                <p className="text-[#a0a0b0] text-sm leading-relaxed mb-4">
-                  {project.description}
-                </p>
-
-                {/* Tech stack — pixel tags */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className={`px-2 py-1 text-[8px] font-bold bg-[#0f0f23] border border-[#2a2a4a] text-[#a0a0b0] transition-none`}
-                      style={{ fontFamily: "var(--font-press-start-2p)" }}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+              </TiltCard>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SectionWrapper>
   );

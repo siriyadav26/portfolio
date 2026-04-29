@@ -7,11 +7,38 @@ interface SectionWrapperProps {
   children: React.ReactNode;
   id: string;
   className?: string;
+  staggerChildren?: boolean;
 }
 
-export function SectionWrapper({ children, id, className = "" }: SectionWrapperProps) {
+export function SectionWrapper({ children, id, className = "", staggerChildren = false }: SectionWrapperProps) {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+
+  if (staggerChildren) {
+    return (
+      <section
+        id={id}
+        ref={ref}
+        className={className}
+      >
+        <motion.div
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.1,
+              },
+            },
+          }}
+        >
+          {children}
+        </motion.div>
+      </section>
+    );
+  }
 
   return (
     <section

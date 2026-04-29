@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { Linkedin, Github, Mail, Heart } from "lucide-react";
 
 export function Footer() {
@@ -11,7 +14,14 @@ export function Footer() {
             <span>&copy; {currentYear} Siri V.</span>
             <span className="text-[#2a2a4a]">|</span>
             <span>Built with</span>
-            <Heart className="size-3 text-[#F64A71] fill-[#F64A71]" />
+            <motion.span
+              animate={{
+                scale: [1, 1.2, 1],
+              }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Heart className="size-3 text-[#F64A71] fill-[#F64A71] inline" />
+            </motion.span>
             <span>using Next.js &amp; Tailwind CSS</span>
           </div>
 
@@ -21,16 +31,22 @@ export function Footer() {
               { icon: Linkedin, href: "https://www.linkedin.com/in/siri-v-416457313", label: "LinkedIn" },
               { icon: Github, href: "https://github.com/siriyadav26", label: "GitHub" },
             ].map((item) => (
-              <a
+              <motion.a
                 key={item.label}
                 href={item.href}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="flex items-center justify-center size-9 bg-[#1a1a2e] border-2 border-[#2a2a4a] text-[#a0a0b0] hover:text-[#F64A71] hover:border-[#F64A71] transition-none"
                 aria-label={item.label}
+                whileHover={{
+                  scale: 1.15,
+                  y: -2,
+                  boxShadow: "0 0 8px #F64A71, 0 0 16px rgba(246, 74, 113, 0.3)",
+                }}
+                whileTap={{ scale: 0.9 }}
               >
                 <item.icon className="size-4" />
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>

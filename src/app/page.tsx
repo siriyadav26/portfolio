@@ -10,6 +10,7 @@ import { Certifications } from "@/components/certifications";
 import { Achievements } from "@/components/achievements";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { CursorTrail } from "@/components/cursor-trail";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <CursorTrail />
     </div>
   );
 }

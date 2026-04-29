@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -108,7 +109,13 @@ export function Contact() {
             </h3>
             {submitted ? (
               <div className="flex flex-col items-center justify-center py-8 text-center">
-                <CheckCircle2 className="size-12 text-[#F64A71] mb-3 neon-box-glow" />
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                >
+                  <CheckCircle2 className="size-12 text-[#F64A71] mb-3 neon-box-glow" />
+                </motion.div>
                 <p
                   className="font-bold text-[#F64A71] text-xs"
                   style={{ fontFamily: "var(--font-press-start-2p)" }}
@@ -132,7 +139,7 @@ export function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] placeholder:text-[#4a4a5a]"
+                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] placeholder:text-[#4a4a5a] focus:shadow-[0_0_8px_rgba(246,74,113,0.3)]"
                   />
                 </div>
                 <div className="space-y-2">
@@ -147,7 +154,7 @@ export function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] placeholder:text-[#4a4a5a]"
+                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] placeholder:text-[#4a4a5a] focus:shadow-[0_0_8px_rgba(246,74,113,0.3)]"
                   />
                 </div>
                 <div className="space-y-2">
@@ -162,18 +169,23 @@ export function Contact() {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] resize-none placeholder:text-[#4a4a5a]"
+                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] resize-none placeholder:text-[#4a4a5a] focus:shadow-[0_0_8px_rgba(246,74,113,0.3)]"
                   />
                 </div>
-                <button
+                <motion.button
                   type="submit"
                   disabled={isSubmitting}
                   className="retro-btn w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#F64A71] border-2 border-[#CB2821] text-white font-bold text-[10px] shadow-pixel hover:shadow-pixel-sm hover:translate-x-[2px] hover:translate-y-[2px] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-none disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{ fontFamily: "var(--font-press-start-2p)" }}
+                  whileHover={{
+                    scale: 1.02,
+                    boxShadow: "0 0 10px #F64A71, 0 0 20px rgba(246, 74, 113, 0.4)",
+                  }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   <Send className="size-3" />
                   {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
-                </button>
+                </motion.button>
               </form>
             )}
           </div>
@@ -187,10 +199,10 @@ export function Contact() {
               CONTACT DETAILS
             </h3>
             <div className="space-y-3">
-              {contactDetails.map((detail) => {
+              {contactDetails.map((detail, index) => {
                 const Icon = detail.icon;
                 return (
-                  <a
+                  <motion.a
                     key={detail.label}
                     href={detail.href}
                     target={detail.href.startsWith("http") ? "_blank" : undefined}
@@ -200,6 +212,19 @@ export function Contact() {
                         : undefined
                     }
                     className="flex items-center gap-4 p-3 bg-[#1a1a2e] border border-[#2a2a4a] hover:border-[#F64A71] hover:text-[#F64A71] transition-none group"
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{
+                      delay: index * 0.08,
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 20,
+                    }}
+                    whileHover={{
+                      x: 4,
+                      boxShadow: "0 0 8px rgba(246, 74, 113, 0.2)",
+                    }}
                   >
                     <div className="flex items-center justify-center size-10 bg-[#0f0f23] border-2 border-[#F64A71] text-[#F64A71] group-hover:bg-[#F64A71] group-hover:text-white transition-none shrink-0">
                       <Icon className="size-4" />
@@ -212,7 +237,7 @@ export function Contact() {
                         {detail.value}
                       </p>
                     </div>
-                  </a>
+                  </motion.a>
                 );
               })}
             </div>
