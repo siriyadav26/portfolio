@@ -5,25 +5,30 @@ import { Code, Server, Lightbulb } from "lucide-react";
 
 export function About() {
   return (
-    <SectionWrapper id="about" className="py-20 bg-white">
+    <SectionWrapper id="about" className="py-20 bg-[#0f0f23]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section title — pixel font */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            About Me
+          <h2
+            className="text-2xl sm:text-3xl font-bold text-[#F64A71] mb-3"
+            style={{ fontFamily: "var(--font-press-start-2p)" }}
+          >
+            ABOUT ME
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-teal-500 to-emerald-500 mx-auto rounded-full" />
+          <div className="w-16 h-1 bg-[#F64A71] mx-auto" />
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <div className="bg-gradient-to-br from-gray-50 to-teal-50/30 rounded-2xl p-6 sm:p-8 border border-gray-100">
-            <p className="text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+          {/* Main about card */}
+          <div className="bg-[#1a1a2e] border-2 border-[#F64A71] p-6 sm:p-8 shadow-pixel pixel-corner">
+            <p className="text-[#e0e0e0] leading-relaxed text-base sm:text-lg mb-6">
               Computer Science undergraduate with strong foundations in data
               structures, algorithms, and backend development. Experienced in
               building full-stack applications using the MERN stack and deploying
               scalable web applications. Strong interest in backend systems,
               scalable architecture, and problem solving.
             </p>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-[#a0a0b0] leading-relaxed">
               My journey in software engineering has been driven by a deep
               curiosity for how systems work under the hood. From designing RESTful
               APIs to optimizing database queries, I thrive on the challenges that
@@ -39,39 +44,54 @@ export function About() {
 
           {/* Highlight cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-center size-10 rounded-lg bg-teal-50 text-teal-600 shrink-0">
-                <Code className="size-5" />
+            {[
+              {
+                icon: Code,
+                title: "Full-Stack Dev",
+                desc: "Building end-to-end web applications with the MERN stack",
+                borderColor: "border-[#F64A71]",
+                iconBg: "bg-[#1a1a2e]",
+                iconText: "text-[#F64A71]",
+                shadowClass: "shadow-pixel-sm",
+              },
+              {
+                icon: Server,
+                title: "Backend Eng",
+                desc: "Designing scalable APIs, rate limiting, and system architecture",
+                borderColor: "border-[#E97451]",
+                iconBg: "bg-[#1a1a2e]",
+                iconText: "text-[#E97451]",
+                shadowClass: "shadow-pixel-orange-sm",
+              },
+              {
+                icon: Lightbulb,
+                title: "Problem Solving",
+                desc: "Strong foundation in DSA with active competitive programming",
+                borderColor: "border-[#CB2821]",
+                iconBg: "bg-[#1a1a2e]",
+                iconText: "text-[#CB2821]",
+                shadowClass: "shadow-pixel-sm",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className={`flex items-start gap-3 p-4 bg-[#1a1a2e] border-2 ${item.borderColor} ${item.shadowClass} hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-none`}
+              >
+                <div
+                  className={`flex items-center justify-center size-10 ${item.iconBg} border border-[#2a2a4a] ${item.iconText} shrink-0`}
+                >
+                  <item.icon className="size-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#e0e0e0] text-sm" style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "9px" }}>
+                    {item.title}
+                  </h3>
+                  <p className="text-[#a0a0b0] text-xs mt-2">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm">Full-Stack Development</h3>
-                <p className="text-gray-500 text-xs mt-1">
-                  Building end-to-end web applications with the MERN stack
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-center size-10 rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
-                <Server className="size-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm">Backend Engineering</h3>
-                <p className="text-gray-500 text-xs mt-1">
-                  Designing scalable APIs, rate limiting, and system architecture
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-center size-10 rounded-lg bg-teal-50 text-teal-600 shrink-0">
-                <Lightbulb className="size-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm">Problem Solving</h3>
-                <p className="text-gray-500 text-xs mt-1">
-                  Strong foundation in DSA with active competitive programming
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

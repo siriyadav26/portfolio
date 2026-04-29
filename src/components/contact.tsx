@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -82,35 +81,49 @@ export function Contact() {
   };
 
   return (
-    <SectionWrapper id="contact" className="py-20 bg-white">
+    <SectionWrapper id="contact" className="py-20 bg-[#0f0f23]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section title */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            Get In Touch
+          <h2
+            className="text-2xl sm:text-3xl font-bold text-[#F64A71] mb-3"
+            style={{ fontFamily: "var(--font-press-start-2p)" }}
+          >
+            GET IN TOUCH
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-teal-500 to-emerald-500 mx-auto rounded-full" />
-          <p className="text-gray-500 mt-4 max-w-lg mx-auto">
+          <div className="w-16 h-1 bg-[#F64A71] mx-auto" />
+          <p className="text-[#a0a0b0] mt-4 max-w-lg mx-auto text-sm">
             Have a question or want to work together? Feel free to reach out!
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Contact Form */}
-          <div className="bg-gray-50 rounded-2xl p-6 sm:p-8 border border-gray-100">
-            <h3 className="font-semibold text-gray-900 mb-6">Send a Message</h3>
+          <div className="bg-[#1a1a2e] border-2 border-[#F64A71] p-6 sm:p-8 shadow-pixel">
+            <h3
+              className="font-bold text-[#e0e0e0] mb-6 text-xs"
+              style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "9px" }}
+            >
+              SEND A MESSAGE
+            </h3>
             {submitted ? (
               <div className="flex flex-col items-center justify-center py-8 text-center">
-                <CheckCircle2 className="size-12 text-teal-500 mb-3" />
-                <p className="font-semibold text-gray-900">Message Sent!</p>
-                <p className="text-gray-500 text-sm mt-1">
+                <CheckCircle2 className="size-12 text-[#F64A71] mb-3 neon-box-glow" />
+                <p
+                  className="font-bold text-[#F64A71] text-xs"
+                  style={{ fontFamily: "var(--font-press-start-2p)" }}
+                >
+                  MESSAGE SENT!
+                </p>
+                <p className="text-[#a0a0b0] text-sm mt-2">
                   Thank you for reaching out. I&apos;ll get back to you soon.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-gray-700 text-sm">
-                    Name
+                  <Label htmlFor="name" className="text-[#e0e0e0] text-xs font-bold" style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "8px" }}>
+                    NAME
                   </Label>
                   <Input
                     id="name"
@@ -119,12 +132,12 @@ export function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="bg-white"
+                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] placeholder:text-[#4a4a5a]"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-gray-700 text-sm">
-                    Email
+                  <Label htmlFor="email" className="text-[#e0e0e0] text-xs font-bold" style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "8px" }}>
+                    EMAIL
                   </Label>
                   <Input
                     id="email"
@@ -134,12 +147,12 @@ export function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="bg-white"
+                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] placeholder:text-[#4a4a5a]"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-gray-700 text-sm">
-                    Message
+                  <Label htmlFor="message" className="text-[#e0e0e0] text-xs font-bold" style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "8px" }}>
+                    MESSAGE
                   </Label>
                   <Textarea
                     id="message"
@@ -149,25 +162,31 @@ export function Contact() {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="bg-white resize-none"
+                    className="bg-[#0f0f23] border-2 border-[#2a2a4a] text-[#e0e0e0] rounded-none focus:border-[#F64A71] focus:ring-[#F64A71] resize-none placeholder:text-[#4a4a5a]"
                   />
                 </div>
-                <Button
+                <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-teal-600 hover:bg-teal-700 text-white"
+                  className="retro-btn w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#F64A71] border-2 border-[#CB2821] text-white font-bold text-[10px] shadow-pixel hover:shadow-pixel-sm hover:translate-x-[2px] hover:translate-y-[2px] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-none disabled:opacity-50 disabled:cursor-not-allowed"
+                  style={{ fontFamily: "var(--font-press-start-2p)" }}
                 >
-                  <Send className="size-4" />
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                </Button>
+                  <Send className="size-3" />
+                  {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
+                </button>
               </form>
             )}
           </div>
 
           {/* Contact Details */}
           <div className="flex flex-col justify-center">
-            <h3 className="font-semibold text-gray-900 mb-6">Contact Details</h3>
-            <div className="space-y-4">
+            <h3
+              className="font-bold text-[#e0e0e0] mb-6 text-xs"
+              style={{ fontFamily: "var(--font-press-start-2p)", fontSize: "9px" }}
+            >
+              CONTACT DETAILS
+            </h3>
+            <div className="space-y-3">
               {contactDetails.map((detail) => {
                 const Icon = detail.icon;
                 return (
@@ -180,14 +199,16 @@ export function Contact() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors group"
+                    className="flex items-center gap-4 p-3 bg-[#1a1a2e] border border-[#2a2a4a] hover:border-[#F64A71] hover:text-[#F64A71] transition-none group"
                   >
-                    <div className="flex items-center justify-center size-10 rounded-lg bg-teal-50 text-teal-600 group-hover:bg-teal-100 transition-colors shrink-0">
+                    <div className="flex items-center justify-center size-10 bg-[#0f0f23] border-2 border-[#F64A71] text-[#F64A71] group-hover:bg-[#F64A71] group-hover:text-white transition-none shrink-0">
                       <Icon className="size-4" />
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500">{detail.label}</p>
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-[8px] text-[#a0a0b0]" style={{ fontFamily: "var(--font-press-start-2p)" }}>
+                        {detail.label}
+                      </p>
+                      <p className="text-sm font-medium text-[#e0e0e0]">
                         {detail.value}
                       </p>
                     </div>
@@ -196,8 +217,8 @@ export function Contact() {
               })}
             </div>
 
-            <div className="flex items-center gap-2 mt-6 text-sm text-gray-500">
-              <MapPin className="size-4" />
+            <div className="flex items-center gap-2 mt-6 text-sm text-[#a0a0b0]">
+              <MapPin className="size-4 text-[#E97451]" />
               <span>Bangalore, Karnataka, India</span>
             </div>
           </div>

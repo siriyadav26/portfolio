@@ -1,7 +1,6 @@
 "use client";
 
 import { SectionWrapper } from "@/components/section-wrapper";
-import { Button } from "@/components/ui/button";
 import { Award, ExternalLink } from "lucide-react";
 
 const certifications = [
@@ -21,45 +20,50 @@ const certifications = [
 
 export function Certifications() {
   return (
-    <SectionWrapper id="certifications" className="py-20 bg-white">
+    <SectionWrapper id="certifications" className="py-20 bg-[#0f0f23]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section title */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            Certifications
+          <h2
+            className="text-2xl sm:text-3xl font-bold text-[#F64A71] mb-3"
+            style={{ fontFamily: "var(--font-press-start-2p)" }}
+          >
+            CERTS
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-teal-500 to-emerald-500 mx-auto rounded-full" />
+          <div className="w-16 h-1 bg-[#F64A71] mx-auto" />
         </div>
 
         <div className="max-w-2xl mx-auto space-y-4">
           {certifications.map((cert, index) => (
             <div
               key={cert.title}
-              className="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-gray-50 border border-gray-100 hover:shadow-sm transition-shadow group"
+              className={`flex items-center gap-4 p-4 sm:p-5 bg-[#1a1a2e] border-2 ${
+                index % 2 === 0 ? "border-[#F64A71] shadow-pixel-sm" : "border-[#E97451] shadow-pixel-orange-sm"
+              } hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-none`}
             >
-              <div className="flex items-center justify-center size-10 rounded-lg bg-teal-50 text-teal-600 shrink-0">
+              <div
+                className={`flex items-center justify-center size-10 border-2 ${
+                  index % 2 === 0 ? "border-[#F64A71] text-[#F64A71]" : "border-[#E97451] text-[#E97451]"
+                } bg-[#0f0f23] shrink-0`}
+              >
                 <Award className="size-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-medium text-gray-900 text-sm sm:text-base">
+                <h3 className="font-medium text-[#e0e0e0] text-sm sm:text-base">
                   {cert.title}
                 </h3>
               </div>
-              <Button
-                asChild
-                variant="ghost"
-                size="sm"
-                className="text-gray-400 hover:text-teal-600 shrink-0"
+              <a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${cert.title} certificate`}
+                className={`retro-btn flex items-center gap-1 px-3 py-2 bg-[#1a1a2e] border-2 border-[#2a2a4a] text-[#a0a0b0] text-[8px] font-bold hover:text-[#F64A71] hover:border-[#F64A71] hover:shadow-pixel-sm hover:translate-x-[1px] hover:translate-y-[1px] transition-none shrink-0`}
+                style={{ fontFamily: "var(--font-press-start-2p)" }}
               >
-                <a
-                  href={cert.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${cert.title} certificate`}
-                >
-                  <ExternalLink className="size-4" />
-                  <span className="hidden sm:inline ml-1">View</span>
-                </a>
-              </Button>
+                <ExternalLink className="size-3" />
+                VIEW
+              </a>
             </div>
           ))}
         </div>
