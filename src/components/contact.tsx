@@ -58,24 +58,27 @@ export function Contact() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Construct mailto link so the email actually gets sent to yadavsiri74@gmail.com
-    const subject = encodeURIComponent(`Portfolio Contact: Message from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-    );
-    const mailtoLink = `mailto:yadavsiri74@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-    // Open the user's email client with the message pre-filled
-    window.open(mailtoLink, "_blank");
-
-    setSubmitted(true);
-    setFormData({ name: "", email: "", message: "" });
-    setTimeout(() => setSubmitted(false), 5000);
-    setIsSubmitting(false);
+      if (res.ok) {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setSubmitted(false), 5000);
+      }
+    } catch {
+      // Handle error silently
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

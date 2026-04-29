@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
@@ -12,16 +13,19 @@ export async function POST(request: Request) {
       );
     }
 
-    // In a production app, you would send an email or save to a database here.
-    // For now, we just return a success response.
+    // Save message to database
+    await db.contactMessage.create({
+      data: { name, email, message },
+    });
+
     return NextResponse.json(
-      { success: true, message: "Message received successfully!" },
+      { success: true, message: "Message saved successfully!" },
       { status: 200 }
     );
   } catch {
     return NextResponse.json(
-      { error: "Invalid request body." },
-      { status: 400 }
+      { error: "Failed to save message." },
+      { status: 500 }
     );
   }
 }
