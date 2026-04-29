@@ -12,6 +12,7 @@ const skillCategories = [
     icon: Code,
     skills: ["C", "Java", "Python", "JavaScript", "SQL"],
     level: 85,
+    showBar: false,
     borderColor: "border-[#F64A71]",
     iconBg: "bg-[#F64A71]",
     badgeBorder: "border-[#F64A71]",
@@ -33,6 +34,7 @@ const skillCategories = [
       "Tailwind CSS",
     ],
     level: 80,
+    showBar: false,
     borderColor: "border-[#E97451]",
     iconBg: "bg-[#E97451]",
     badgeBorder: "border-[#E97451]",
@@ -46,6 +48,7 @@ const skillCategories = [
     icon: Database,
     skills: ["MySQL", "MongoDB", "Mongoose"],
     level: 75,
+    showBar: false,
     borderColor: "border-[#CB2821]",
     iconBg: "bg-[#CB2821]",
     badgeBorder: "border-[#CB2821]",
@@ -59,6 +62,7 @@ const skillCategories = [
     icon: Wrench,
     skills: ["Git", "GitHub", "Postman", "Linux", "VS Code"],
     level: 78,
+    showBar: true,
     borderColor: "border-[#E97451]",
     iconBg: "bg-[#E97451]",
     badgeBorder: "border-[#E97451]",
@@ -78,6 +82,7 @@ const skillCategories = [
       "DBMS",
     ],
     level: 90,
+    showBar: true,
     borderColor: "border-[#F64A71]",
     iconBg: "bg-[#F64A71]",
     badgeBorder: "border-[#F64A71]",
@@ -234,12 +239,14 @@ export function Skills() {
                         </motion.span>
                       ))}
                     </motion.div>
-                    {/* Pixel skill bar */}
-                    <PixelSkillBar
-                      level={category.level}
-                      color={category.barColor}
-                      isInView={isInView}
-                    />
+                    {/* Pixel skill bar — only shown for Tools & Concepts */}
+                    {category.showBar && (
+                      <PixelSkillBar
+                        level={category.level}
+                        color={category.barColor}
+                        isInView={isInView}
+                      />
+                    )}
                   </div>
                 </TiltCard>
               </motion.div>
