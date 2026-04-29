@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { Trophy, ExternalLink } from "lucide-react";
+import { Trophy } from "lucide-react";
 
 export function Achievements() {
   return (
@@ -55,21 +55,7 @@ export function Achievements() {
                 Data Structures &amp; Algorithms to sharpen problem-solving skills and
                 improve coding efficiency.
               </p>
-              <motion.a
-                href="https://leetcode.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="retro-btn inline-flex items-center gap-2 mt-4 px-4 py-2 bg-[#E97451] border-2 border-[#CB2821] text-white text-[8px] font-bold shadow-pixel-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] active:translate-x-[4px] active:translate-y-[4px] transition-none"
-                style={{ fontFamily: "var(--font-press-start-2p)" }}
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 0 10px #E97451, 0 0 20px rgba(233, 116, 81, 0.5)",
-                }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <ExternalLink className="size-3" />
-                LEETCODE
-              </motion.a>
+
             </div>
           </div>
         </div>
