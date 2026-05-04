@@ -8,6 +8,16 @@ import { ExternalLink } from "lucide-react";
 
 const projects = [
   {
+    title: "Web Security Analyzer",
+    subtitle: "Next.js",
+    description:
+      "Full-stack AI-powered Web Security Analyzer featuring real-time vulnerability scanning, threat detection, and an interactive chat interface powered by a large language model. Built with Next.js, TypeScript, and PostgreSQL (Supabase), deployed on Vercel with secure user authentication and Prisma ORM.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Prisma", "Vercel", "LLM"],
+    liveUrl: "https://web-security-analyzer.vercel.app/",
+    borderColor: "border-[#7C3AED]",
+    accentColor: "bg-[#7C3AED]",
+  },
+  {
     title: "NoteMaking",
     subtitle: "MERN Stack",
     description:
